@@ -4,7 +4,11 @@ Two attempts to make a small vision-language model (VLM) useful for dashcam coll
 
 ## Demo
 
-![Demo preview](media/demo_preview.gif)
+<!-- inline-videos -->
+**Full demo video (media/demo.mp4, 38 s)** ([full-quality file](media/demo.mp4))
+
+https://github.com/user-attachments/assets/8d7aa371-6878-4d19-9684-c4c01795512a
+
 
 [Full demo video (media/demo.mp4, 38 s)](media/demo.mp4). **It does not show the VLM.** The vision-language heads trained here (arm C, D, reasoner v1) are not on the machine this repo was prepared on and no per-clip output of them was saved, so there is nothing truthful to render. The video shows the small video model they lost to: R3 (ViT-S, from the sibling repo `vietnam-collision-finetune`) scored live on three Nexar test clips (two collisions at about 8 s, one normal drive), with the BADAS-Open curve read from a precomputed series (`results/nexar_demo_series.json`). Banner levels are R3's app levels, 0.5 / 0.9. The end card repeats the dev-table numbers of `results/RESULTS_TABLE.md` (R3 against the VLM arms). Footage: Nexar Collision Prediction dataset excerpts, cited in the video and under Data and licences. Vietnamese clips are third-party and not shown.
 
