@@ -1,0 +1,133 @@
+{
+ "note": "v1 (SmolLM2-360M + frozen trunk features) metrics on VN VAL (n=684); v1 test was not run in the logs I found",
+ "heat_on": {
+  "n": 684,
+  "parse_rate": 1.0,
+  "hazard_all": {
+   "n": 684,
+   "acc": 0.5029
+  },
+  "hazard_events": {
+   "n": 584,
+   "acc": 0.5308
+  },
+  "action_events": {
+   "n": 584,
+   "acc": 0.1901
+  },
+  "side_known": {
+   "n": 301,
+   "acc": 0.2093
+  },
+  "where_known": {
+   "n": 301,
+   "acc": 0.1429
+  },
+  "advice": {
+   "n": 684,
+   "acc": 0.6345
+  },
+  "is_hazard_vs_none": {
+   "n": 684,
+   "acc": 0.8202
+  },
+  "majority_hazard": 0.5753,
+  "majority_action": 0.1849,
+  "majority_advice": 0.6404,
+  "ground_class_vs_culprit": {
+   "n": 252,
+   "acc": 0.5238
+  },
+  "heat_peak_in_culprit_box": {
+   "n": 252,
+   "rate": 0.4921
+  },
+  "pred_side_vs_heat_peak_side": {
+   "n": 264,
+   "agree": 0.3182
+  },
+  "text": {
+   "n": 684,
+   "distinct_sentence_ratio": 0.0292,
+   "distinct_sentences": 20,
+   "top1_share": 0.3889,
+   "mean_words": 17.62,
+   "distinct_bigram_ratio": 0.0114,
+   "over_20_words": 0.0117,
+   "copied_from_train": 0.0,
+   "gt_distinct_ratio_same_rows": 0.3114
+  },
+  "generate_seconds_per_sample_batched": 0.369,
+  "heat": "on",
+  "latency_ms_batch1": {
+   "trunk_ms": 9.8,
+   "trunk_heat_fuse_prefix_ms": 11.8,
+   "generate_ms_incl_prefix": 2369.0,
+   "new_tokens": 43
+  },
+  "device": "cuda",
+  "phone_estimate": "U: not measured; see README",
+  "sheet": "./work/out/reason/eval_val_heat/sheet_20.jpg"
+ },
+ "heat_off": {
+  "n": 684,
+  "parse_rate": 1.0,
+  "hazard_all": {
+   "n": 684,
+   "acc": 0.5058
+  },
+  "hazard_events": {
+   "n": 584,
+   "acc": 0.5223
+  },
+  "action_events": {
+   "n": 584,
+   "acc": 0.226
+  },
+  "side_known": {
+   "n": 301,
+   "acc": 0.1728
+  },
+  "where_known": {
+   "n": 301,
+   "acc": 0.1196
+  },
+  "advice": {
+   "n": 684,
+   "acc": 0.6433
+  },
+  "is_hazard_vs_none": {
+   "n": 684,
+   "acc": 0.8231
+  },
+  "majority_hazard": 0.5753,
+  "majority_action": 0.1849,
+  "majority_advice": 0.6404,
+  "ground_class_vs_culprit": {
+   "n": 252,
+   "acc": 0.504
+  },
+  "text": {
+   "n": 684,
+   "distinct_sentence_ratio": 0.0175,
+   "distinct_sentences": 12,
+   "top1_share": 0.4942,
+   "mean_words": 17.15,
+   "distinct_bigram_ratio": 0.0087,
+   "over_20_words": 0.0307,
+   "copied_from_train": 0.0,
+   "gt_distinct_ratio_same_rows": 0.3114
+  },
+  "generate_seconds_per_sample_batched": 0.337,
+  "heat": "off",
+  "latency_ms_batch1": {
+   "trunk_ms": 9.9,
+   "trunk_heat_fuse_prefix_ms": 10.2,
+   "generate_ms_incl_prefix": 2343.7,
+   "new_tokens": 43
+  },
+  "device": "cuda",
+  "phone_estimate": "U: not measured; see README",
+  "sheet": "./work/out/reason/eval_val_noheat/sheet_20.jpg"
+ }
+}

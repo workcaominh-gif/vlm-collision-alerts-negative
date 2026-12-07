@@ -1,0 +1,12 @@
+release/*
+!release/CHECKPOINTS.md
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.npz
+*.tar
+__pycache__/
+.venv/
+work/
+data/

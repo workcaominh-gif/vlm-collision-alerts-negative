@@ -1,0 +1,80 @@
+{
+ "n": 1664,
+ "clips": 641,
+ "skipped": {
+  "normals": 300,
+  "event_skipped_no_or_low_hazard_label": 125,
+  "culprit_vs_hazard_label_conflict": 28
+ },
+ "reason_source": {
+  "note": 431,
+  "teacher": 1166,
+  "template": 67
+ },
+ "hazard": {
+  "car": 608,
+  "none": 300,
+  "truck": 344,
+  "bicycle": 24,
+  "bus": 172,
+  "motorbike": 172,
+  "pedestrian": 36,
+  "other": 8
+ },
+ "action": {
+  "oncoming": 460,
+  "cut_in": 264,
+  "none": 300,
+  "crossing": 324,
+  "other": 116,
+  "merging": 100,
+  "braking_ahead": 100
+ },
+ "advice": {
+  "slow": 341,
+  "brake": 1023,
+  "keep": 300
+ },
+ "where_unknown": 622,
+ "where_from_culprit_box": 653,
+ "reason_text": {
+  "n": 1664,
+  "distinct_sentence_ratio": 0.8389,
+  "distinct_sentences": 1396,
+  "top1_share": 0.0132,
+  "mean_words": 15.71,
+  "distinct_bigram_ratio": 0.2549
+ },
+ "reason_text_one_per_clip": {
+  "n": 641,
+  "distinct_sentence_ratio": 0.9579,
+  "distinct_sentences": 614,
+  "top1_share": 0.0343,
+  "mean_words": 15.82,
+  "distinct_bigram_ratio": 0.4294
+ },
+ "reason_text_teacher": {
+  "n": 1166,
+  "distinct_sentence_ratio": 0.9991,
+  "distinct_sentences": 1165,
+  "top1_share": 0.0017,
+  "mean_words": 15.41,
+  "distinct_bigram_ratio": 0.2606
+ },
+ "reason_text_note": {
+  "n": 431,
+  "distinct_sentence_ratio": 0.4896,
+  "distinct_sentences": 211,
+  "top1_share": 0.0093,
+  "mean_words": 17.2,
+  "distinct_bigram_ratio": 0.2959
+ },
+ "reason_text_template": {
+  "n": 67,
+  "distinct_sentence_ratio": 0.2985,
+  "distinct_sentences": 20,
+  "top1_share": 0.3284,
+  "mean_words": 11.37,
+  "distinct_bigram_ratio": 0.0604
+ }
+}

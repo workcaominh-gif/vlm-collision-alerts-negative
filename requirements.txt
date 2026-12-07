@@ -1,0 +1,11 @@
+# versions used for the Mac smoke runs recorded in the docs (GPU runs used newer/unrecorded versions)
+torch==2.5.1
+transformers==4.57.1
+peft==0.17.1
+huggingface_hub==0.36.2
+numpy
+pandas
+opencv-python
+scikit-learn
+matplotlib
+# the R3 trunk and fcw_student/kdvn_badas come from the sibling repo vietnam-collision-finetune (add its src/fcw to PYTHONPATH)
