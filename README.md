@@ -4,9 +4,13 @@ Two attempts to make a small vision-language model (VLM) useful for dashcam coll
 
 ## Demo
 
-No video: the reasoning model produced no output worth showing, and the Vietnamese clips are third-party footage that cannot be republished. The chart is rendered from `results/RESULTS_TABLE.md` by `scripts/make_chart.py`.
+![Demo preview](media/demo_preview.gif)
+
+[Full demo video (media/demo.mp4, 38 s)](media/demo.mp4). **It does not show the VLM.** The vision-language heads trained here (arm C, D, reasoner v1) are not on the machine this repo was prepared on and no per-clip output of them was saved, so there is nothing truthful to render. The video shows the small video model they lost to: R3 (ViT-S, from the sibling repo `vietnam-collision-finetune`) scored live on three Nexar test clips (two collisions at about 8 s, one normal drive), with the BADAS-Open curve read from a precomputed series (`results/nexar_demo_series.json`). Banner levels are R3's app levels, 0.5 / 0.9. The end card repeats the dev-table numbers of `results/RESULTS_TABLE.md` (R3 against the VLM arms). Footage: Nexar Collision Prediction dataset excerpts, cited in the video and under Data and licences. Vietnamese clips are third-party and not shown.
 
 ![Dev and VN test results](media/dev_and_vn_test.png)
+
+The chart is rendered from `results/RESULTS_TABLE.md` by `scripts/make_chart.py`.
 
 ## Results
 
@@ -97,20 +101,40 @@ Labels per tick: SILENT / OBSERVE / ALERT from time-to-event and the human alert
 
 ## How to run
 
-These scripts need the sibling repo `vietnam-collision-finetune` (for `fcw_student`, `kdvn_badas`) and Nexar and Vietnamese data that are not included.
+Python 3.11. The demo and the chart need no GPU and no data beyond the bundled clips. Because the VLM weights do not exist here, the demo runs the sibling repo's R3 model: clone both repos side by side.
 
 ```bash
-pip install -r requirements.txt
-export PYTHONPATH=$PWD/src/vlm_alert:$PWD/src/reason_v1:$PWD/src/reason_v2:../vietnam-collision-finetune/src/fcw
-python scripts/make_chart.py                  # chart from the typed result numbers
-python src/vlm_alert/smoke.py                 # CPU end-to-end with a stub tower (needs pandas, opencv)
-python src/vlm_alert/smoke_d.py               # arm D smoke with stubs
-python src/reason_v1/r_smoke.py               # reasoner v1 smoke
-python src/reason_v2/smoke_r2.py              # reasoner v2 smoke (tiny random Qwen3-VL)
-bash src/vlm_alert/run_box.sh all             # GPU box launcher (edit paths first)
+git clone <vietnam-collision-finetune repo> && git clone <this repo>
+python3.11 -m venv .venv && . .venv/bin/activate
+pip install -r vietnam-collision-finetune/requirements.txt     # torch, timm, opencv, numpy, matplotlib (pinned there)
+brew install ffmpeg                                            # or any ffmpeg on PATH
+
+# weights: download vn_collision_r3_fp16.pt from the GitHub Release of vietnam-collision-finetune into its release/ folder
+mkdir -p vietnam-collision-finetune/release && mv ~/Downloads/vn_collision_r3_fp16.pt vietnam-collision-finetune/release/
+
+cd vlm-collision-alerts-negative
+python scripts/make_chart.py          # redraws media/dev_and_vn_test.png from the typed result numbers (prints nothing)
+python scripts/render_demo.py --r3-src ../vietnam-collision-finetune/src/fcw \
+    --ckpt ../vietnam-collision-finetune/release/vn_collision_r3_fp16.pt \
+    --clip media/clips/clip_00132.mp4 media/clips/clip_00546.mp4 media/clips/clip_01969.mp4 \
+    --out demo.mp4 --gif demo_preview.gif
+# expected output: "media/clips/clip_00132.mp4 {'R3': 0.997, 'BADAS-Open': 0.996}", the same for clip_00546 (0.993 / 0.995)
+# and clip_01969 (0.124 / 0.085) (maximum risk per clip), then "wrote demo.mp4" and "wrote demo_preview.gif"; demo.mp4 is about 2 MB
 ```
 
-The smoke tests were not re-run after the paths were rewritten for this repo: `pandas` was not installed on the preparation machine and nothing could be downloaded. Python syntax of every file was checked. Default folders were rewritten to `./work` and `./data`.
+`make_chart.py` and `render_demo.py` were run with Python 3.11.15 in an existing venv with the same package versions (not a fresh `pip install`: unverified for a clean install).
+
+The training and evaluation scripts need the Nexar and Vietnamese data (not included), a GPU, and the sibling repo's modules on `PYTHONPATH`. They were **not re-run** after the paths were rewritten; checked now: `src/reason_v1/r_smoke.py` stops with "DATA manifest missing" and `src/reason_v2/smoke_r2.py` with a missing `v1_samples/manifest.jsonl` (both need data), and `src/vlm_alert/smoke.py` and `smoke_d.py` need `pandas`, which was not installed here.
+
+```bash
+export PYTHONPATH=$PWD/src/vlm_alert:$PWD/src/reason_v1:$PWD/src/reason_v2:../vietnam-collision-finetune/src/fcw
+pip install pandas
+python src/vlm_alert/smoke.py                 # CPU end-to-end with a stub tower (needs pandas, opencv)
+python src/vlm_alert/smoke_d.py               # arm D smoke with stubs
+python src/reason_v1/r_smoke.py               # reasoner v1 smoke (needs the data manifest)
+python src/reason_v2/smoke_r2.py              # reasoner v2 smoke (tiny random Qwen3-VL; needs the manifest)
+bash src/vlm_alert/run_box.sh all             # GPU box launcher (edit paths first)
+```
 
 ## Checkpoints
 
